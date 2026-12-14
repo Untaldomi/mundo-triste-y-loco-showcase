@@ -5,7 +5,7 @@
 [![Channels](https://img.shields.io/badge/Distribution-4_Platforms-6366f1?style=flat)](#live-public-channels)
 [![License](https://img.shields.io/badge/License-MIT_(Docs)-yellow.svg)](LICENSE)
 
-Public architectural showcase and verified output log for **Mundo Triste y Loco** — an automated, end-to-end multimedia production and multi-platform publishing pipeline built in Python.
+Public architectural showcase and verified output log for **Mundo Triste y Loco** *(a Spanish-language visual essay & micro-documentary media brand)* — powered by an automated, end-to-end multimedia production and multi-platform publishing pipeline built in Python.
 
 > **Intellectual Property & Security Notice:** This repository intentionally presents the **high-level system architecture, operational workflow, and verifiable public results** only. Underlying AI model selection, multi-engine routing logic, proprietary prompts, editorial scoring rules, schedules, and API credentials are kept private to protect intellectual property and operational security.
 
