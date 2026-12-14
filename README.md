@@ -90,11 +90,45 @@ The pipeline follows a decoupled, **model-agnostic 5-stage equation** so individ
 
 ---
 
+## 🧭 Build Your Own Version (Define Your Tools First)
+
+Rather than publishing a turnkey clone of my private production system, this repository is structured as a **conceptual blueprint** to help builders design their own stack from scratch. Before writing code, define one tool per stage that fits your own hardware and requirements:
+
+1. **Editorial & Planning Layer:** Select your preferred text/planning workflow and enforce a strict JSON schema between stages so you can swap tools later without rewriting downstream code.
+2. **Narration & Timing Layer:** Choose a voice-generation approach and a timestamp-alignment method suited to your language and pacing style.
+3. **Media Compilation Layer:** Standardize on one deterministic CLI compositor for your target aspect ratios (`9:16`, `4:5`, `16:9`) and invoke it safely via structured argument lists (`shell=False`).
+4. **State & Publishing Layer:** Pick a lightweight local state tracker (JSON or SQLite) to prevent duplicate uploads, isolate OAuth tokens in `.env` files, and connect only the official APIs you actively publish to.
+
+---
+
+## 💬 Open Architecture Trade-Offs (Expert Feedback Welcome)
+
+I am building and iterating on this pipeline as a hands-on learning project. If you are a senior engineer, architect, or DevOps practitioner reviewing this blueprint, I welcome Issues or suggestions on real trade-offs I am actively evaluating:
+
+1. **Flat JSON State vs. SQLite / Task Queues:** Currently relying on local JSON logs for fast inspection and cross-session handoffs. At what volume or failure profile would you recommend migrating to SQLite or a lightweight queue on a single Windows workstation without over-engineering?
+2. **Multi-Platform OAuth Token Lifecycle:** Managing independent OAuth expiration rules across 4 social APIs currently uses pre-flight health checks and manual re-consent fallbacks. What cleaner patterns do you recommend for resilient, zero-cloud-backend token management?
+3. **Sequential Local Compilation on Constrained Hardware:** Running media assembly sequentially keeps CPU/RAM stable on older hardware, but increases batch wall-clock time. What lightweight checkpointing or crash-recovery patterns work best here without heavy container overhead?
+
+*Spotted a flaw in the stage flow or a better engineering practice? Feel free to open an Issue — thoughtful critique helps me improve.*
+
+---
+
 ## 🔒 Security & Operational Hygiene
 
 * **No Secrets or Credentials:** OAuth tokens and API keys are isolated in local environment files outside version control.
 * **No Proprietary Logic Exposed:** Internal prompts, scoring heuristics, exact posting schedules, and model routing configurations remain strictly private.
 * **Safe Process Execution:** Local CLI rendering runs via structured argument lists (`shell=False`) on hardened Windows endpoints monitored with [`pc-sentinel`](https://github.com/untaldomi/pc-sentinel).
+
+---
+
+## 🌟 Follow the Live Results
+
+Want to see what this architecture actually produces in the wild? Watch and follow **Mundo Triste y Loco** directly on any platform:
+
+* ▶️ **YouTube:** [@MundoTristeyLoco](https://www.youtube.com/@MundoTristeyLoco)
+* 🎵 **TikTok:** [@mundotristeyloco](https://www.tiktok.com/@mundotristeyloco)
+* 📸 **Instagram:** [@mundotristeyloco](https://www.instagram.com/mundotristeyloco)
+* 📘 **Facebook:** [Mundo Triste y Loco](https://www.facebook.com/1148021338400401)
 
 ---
 
